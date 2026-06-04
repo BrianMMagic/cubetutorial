@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik's Cube Tutorial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-brand">
+        <div class="cube-icon">
+          <span style="color:#e84010">■</span><span style="color:#fff">■</span>
+          <span style="color:#3b82f6">■</span><span style="color:#facc15">■</span>
+        </div>
+        <h1>Rubik's Cube Tutorial</h1>
+      </div>
+      <div class="header-progress">
+        <span class="progress-text" id="progressText">0 / 34</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" id="sidebar"></nav>
+
+      <main class="content">
+        <div class="video-wrapper">
+          <iframe
+            id="videoFrame"
+            src=""
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="meta">
+          <div class="meta-text">
+            <div class="section-label" id="sectionLabel"></div>
+            <h2 class="video-title" id="videoTitle"></h2>
+          </div>
+          <label class="complete-label" id="completeLabel">
+            <input type="checkbox" id="completeCheck">
+            <span class="complete-text">Mark complete</span>
+          </label>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-prev" id="prevBtn" disabled>← Previous</button>
+          <span class="step-counter" id="stepCounter"></span>
+          <button class="btn btn-next" id="nextBtn">Next →</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="videos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
