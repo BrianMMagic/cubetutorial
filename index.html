@@ -2,32 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Rubik's Cube Tutorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
+
+    <!-- ── HEADER ──────────────────────────────── -->
     <header>
-      <div class="header-brand">
-        <div class="cube-icon">
-          <span style="color:#e84010">■</span><span style="color:#fff">■</span>
-          <span style="color:#3b82f6">■</span><span style="color:#facc15">■</span>
+      <div class="brand">
+        <div class="cube-face" aria-hidden="true">
+          <div class="cf-row">
+            <span class="c o"></span><span class="c y"></span><span class="c b"></span>
+          </div>
+          <div class="cf-row">
+            <span class="c g"></span><span class="c w"></span><span class="c r"></span>
+          </div>
+          <div class="cf-row">
+            <span class="c r"></span><span class="c o"></span><span class="c g"></span>
+          </div>
         </div>
-        <h1>Rubik's Cube Tutorial</h1>
+        <span class="brand-name">Rubik's Tutorial</span>
       </div>
-      <div class="header-progress">
-        <span class="progress-text" id="progressText">0 / 34</span>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+
+      <div class="hdr-progress">
+        <div class="prog-track" id="progTrack"></div>
+        <span class="prog-label" id="progressText">0 / 34</span>
       </div>
     </header>
 
+    <!-- ── BODY LAYOUT ─────────────────────────── -->
     <div class="layout">
+
+      <!-- Sidebar (desktop only) -->
       <nav class="sidebar" id="sidebar"></nav>
 
+      <!-- Main content -->
       <main class="content">
+
+        <!-- Video -->
         <div class="video-wrapper">
           <iframe
             id="videoFrame"
@@ -37,25 +54,89 @@
           ></iframe>
         </div>
 
-        <div class="meta">
-          <div class="meta-text">
-            <div class="section-label" id="sectionLabel"></div>
-            <h2 class="video-title" id="videoTitle"></h2>
+        <!-- Meta row -->
+        <div class="vid-meta">
+          <div class="vid-info">
+            <div class="sec-chip" id="sectionLabel"></div>
+            <h2 class="vid-title" id="videoTitle"></h2>
+            <p class="step-count" id="stepCounter"></p>
           </div>
-          <label class="complete-label" id="completeLabel">
+          <label class="done-toggle" aria-label="Mark complete">
             <input type="checkbox" id="completeCheck">
-            <span class="complete-text">Mark complete</span>
+            <span class="done-face">
+              <span class="done-ring">
+                <svg class="check-svg" viewBox="0 0 20 20" fill="none">
+                  <path d="M5 10.5L8.5 14L15 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="done-label">Done</span>
+            </span>
           </label>
         </div>
 
-        <div class="nav-buttons">
-          <button class="btn btn-prev" id="prevBtn" disabled>← Previous</button>
-          <span class="step-counter" id="stepCounter"></span>
-          <button class="btn btn-next" id="nextBtn">Next →</button>
+        <!-- Algorithm reference card (visible only for LL Algorithms section) -->
+        <div class="ref-card" id="refCard" hidden>
+          <div class="ref-hdr">
+            <span class="ref-eyebrow">Quick Reference</span>
+            <span class="ref-title">A &amp; B Algorithms</span>
+          </div>
+          <div class="ref-body">
+            <img src="AB_Alg_Diagram.png" alt="Last Layer A and B Algorithm Reference Diagram" class="ref-img" loading="lazy">
+          </div>
         </div>
+
+        <!-- Desktop nav row -->
+        <div class="nav-row">
+          <button class="nav-btn nav-prev" id="prevBtn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Previous
+          </button>
+
+          <div class="sec-dots" id="secDots" aria-hidden="true"></div>
+
+          <button class="nav-btn nav-next" id="nextBtn">
+            Next
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M5 2L10 7L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
       </main>
     </div>
-  </div>
+
+    <!-- ── MOBILE BOTTOM BAR ────────────────────── -->
+    <div class="bot-bar" id="botBar">
+      <button class="bb-arrow" id="bbPrev" aria-label="Previous video">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M14 4L7 11L14 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="bb-mid" id="bbSections">
+        <span class="bb-mid-icon">≡</span>
+        <span class="bb-mid-text" id="bbSectionName"></span>
+      </button>
+      <button class="bb-arrow" id="bbNext" aria-label="Next video">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M8 4L15 11L8 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ── MOBILE DRAWER ────────────────────────── -->
+    <div class="overlay" id="drawerOverlay" role="dialog" aria-modal="true" aria-label="All lessons"></div>
+    <div class="drawer" id="drawer">
+      <div class="drawer-pip"></div>
+      <div class="drawer-top">
+        <span class="drawer-title">All Lessons</span>
+        <button class="drawer-x" id="drawerClose" aria-label="Close">✕</button>
+      </div>
+      <div class="drawer-scroll" id="drawerBody"></div>
+    </div>
+
+  </div><!-- /.app -->
 
   <script src="videos.js"></script>
   <script src="script.js"></script>
