@@ -226,6 +226,9 @@ document.getElementById('bbPrev')?.addEventListener('click', () => goTo(cur - 1)
 document.getElementById('bbNext')?.addEventListener('click', () => { setDone(cur, true); goTo(cur + 1); });
 document.getElementById('bbSections')?.addEventListener('click', openDrawer);
 
+// Header menu button (all screen sizes)
+document.getElementById('menuBtn')?.addEventListener('click', openDrawer);
+
 // Drawer close
 document.getElementById('drawerOverlay')?.addEventListener('click', closeDrawer);
 document.getElementById('drawerClose')?.addEventListener('click', closeDrawer);

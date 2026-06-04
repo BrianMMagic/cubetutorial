@@ -150,6 +150,30 @@ header {
   font-variant-numeric: tabular-nums;
 }
 
+/* Header menu button (all screen sizes) */
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  background: var(--surface3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s, color 0.14s;
+  cursor: pointer;
+}
+.menu-btn:hover { background: var(--surface4); color: #fff; }
+
+@media (max-width: 500px) {
+  .menu-btn span { display: none; }
+  .menu-btn { padding: 7px 10px; }
+}
+
 /* ─── LAYOUT ──────────────────────────────────── */
 .layout {
   display: flex;
@@ -692,6 +716,6 @@ header {
 }
 
 @media (min-width: 769px) {
-  /* Force drawer & bottom bar off on desktop — belt + suspenders */
   .bot-bar { display: none !important; }
+  /* Drawer works on desktop too — opened via header Lessons button */
 }
